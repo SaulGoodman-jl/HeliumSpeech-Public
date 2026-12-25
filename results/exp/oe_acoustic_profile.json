@@ -1,0 +1,266 @@
+{
+  "by_group_heliox": {
+    "G100": {
+      "duration": 4.199,
+      "rms_db": -21.829,
+      "snr_est_db": 32.022,
+      "spectral_centroid_hz": 1613.071,
+      "speaking_rate_cps": 3.587,
+      "n": 366
+    },
+    "G120": {
+      "duration": 4.253,
+      "rms_db": -16.204,
+      "snr_est_db": 38.139,
+      "spectral_centroid_hz": 1772.566,
+      "speaking_rate_cps": 3.329,
+      "n": 1355
+    },
+    "G110": {
+      "duration": 5.231,
+      "rms_db": -18.228,
+      "snr_est_db": 41.231,
+      "spectral_centroid_hz": 2095.167,
+      "speaking_rate_cps": 3.027,
+      "n": 494
+    },
+    "G83": {
+      "duration": 4.008,
+      "rms_db": -16.382,
+      "snr_est_db": 37.742,
+      "spectral_centroid_hz": 1147.739,
+      "speaking_rate_cps": 2.274,
+      "n": 369
+    }
+  },
+  "by_group_normal_air": {
+    "G100": {
+      "duration": 3.984,
+      "rms_db": -13.016,
+      "snr_est_db": 28.816,
+      "spectral_centroid_hz": 1187.432,
+      "speaking_rate_cps": 3.925,
+      "n": 323
+    },
+    "G120": {
+      "duration": 3.446,
+      "rms_db": -11.439,
+      "snr_est_db": 32.833,
+      "spectral_centroid_hz": 1210.11,
+      "speaking_rate_cps": 4.329,
+      "n": 1238
+    },
+    "G110": {
+      "duration": 4.165,
+      "rms_db": -12.62,
+      "snr_est_db": 38.232,
+      "spectral_centroid_hz": 1206.432,
+      "speaking_rate_cps": 3.929,
+      "n": 407
+    },
+    "G83": {
+      "duration": 3.075,
+      "rms_db": -12.278,
+      "snr_est_db": 39.064,
+      "spectral_centroid_hz": 1093.014,
+      "speaking_rate_cps": 3.109,
+      "n": 301
+    }
+  },
+  "by_speaker_heliox": {
+    "H01": {
+      "duration": 4.149,
+      "rms_db": -26.199,
+      "snr_est_db": 30.571,
+      "spectral_centroid_hz": 1322.186,
+      "speaking_rate_cps": 3.396,
+      "n": 141
+    },
+    "H02": {
+      "duration": 4.265,
+      "rms_db": -15.211,
+      "snr_est_db": 31.098,
+      "spectral_centroid_hz": 2158.153,
+      "speaking_rate_cps": 3.504,
+      "n": 126
+    },
+    "H03": {
+      "duration": 4.185,
+      "rms_db": -24.03,
+      "snr_est_db": 35.263,
+      "spectral_centroid_hz": 1333.622,
+      "speaking_rate_cps": 3.963,
+      "n": 99
+    },
+    "H04": {
+      "duration": 4.208,
+      "rms_db": -18.215,
+      "snr_est_db": 32.925,
+      "spectral_centroid_hz": 2071.332,
+      "speaking_rate_cps": 3.721,
+      "n": 492
+    },
+    "H05": {
+      "duration": 4.177,
+      "rms_db": -10.761,
+      "snr_est_db": 41.733,
+      "spectral_centroid_hz": 1557.223,
+      "speaking_rate_cps": 3.174,
+      "n": 294
+    },
+    "H06": {
+      "duration": 4.332,
+      "rms_db": -17.279,
+      "snr_est_db": 40.79,
+      "spectral_centroid_hz": 1625.498,
+      "speaking_rate_cps": 3.072,
+      "n": 569
+    },
+    "H07": {
+      "duration": 4.595,
+      "rms_db": -16.656,
+      "snr_est_db": 42.7,
+      "spectral_centroid_hz": 2642.024,
+      "speaking_rate_cps": 3.259,
+      "n": 227
+    },
+    "H08": {
+      "duration": 5.69,
+      "rms_db": -21.875,
+      "snr_est_db": 38.083,
+      "spectral_centroid_hz": 1417.851,
+      "speaking_rate_cps": 2.854,
+      "n": 212
+    },
+    "H09": {
+      "duration": 6.091,
+      "rms_db": -10.658,
+      "snr_est_db": 47.3,
+      "spectral_centroid_hz": 2448.888,
+      "speaking_rate_cps": 2.733,
+      "n": 55
+    },
+    "H10": {
+      "duration": 3.813,
+      "rms_db": -21.727,
+      "snr_est_db": 37.735,
+      "spectral_centroid_hz": 944.078,
+      "speaking_rate_cps": 2.114,
+      "n": 141
+    },
+    "H11": {
+      "duration": 3.952,
+      "rms_db": -14.426,
+      "snr_est_db": 36.449,
+      "spectral_centroid_hz": 1038.278,
+      "speaking_rate_cps": 2.199,
+      "n": 130
+    },
+    "H12": {
+      "duration": 4.362,
+      "rms_db": -11.288,
+      "snr_est_db": 39.466,
+      "spectral_centroid_hz": 1585.967,
+      "speaking_rate_cps": 2.603,
+      "n": 98
+    }
+  },
+  "by_speaker_normal_air": {
+    "H01": {
+      "duration": 3.919,
+      "rms_db": -15.965,
+      "snr_est_db": 28.156,
+      "spectral_centroid_hz": 1056.732,
+      "speaking_rate_cps": 3.762,
+      "n": 134
+    },
+    "H02": {
+      "duration": 4.122,
+      "rms_db": -11.887,
+      "snr_est_db": 30.358,
+      "spectral_centroid_hz": 1275.413,
+      "speaking_rate_cps": 3.833,
+      "n": 119
+    },
+    "H03": {
+      "duration": 3.873,
+      "rms_db": -9.291,
+      "snr_est_db": 27.458,
+      "spectral_centroid_hz": 1288.063,
+      "speaking_rate_cps": 4.395,
+      "n": 70
+    },
+    "H04": {
+      "duration": 3.503,
+      "rms_db": -16.523,
+      "snr_est_db": 29.977,
+      "spectral_centroid_hz": 897.551,
+      "speaking_rate_cps": 4.696,
+      "n": 443
+    },
+    "H05": {
+      "duration": 3.003,
+      "rms_db": -7.536,
+      "snr_est_db": 29.652,
+      "spectral_centroid_hz": 1269.97,
+      "speaking_rate_cps": 4.64,
+      "n": 270
+    },
+    "H06": {
+      "duration": 3.626,
+      "rms_db": -9.156,
+      "snr_est_db": 36.878,
+      "spectral_centroid_hz": 1443.065,
+      "speaking_rate_cps": 3.859,
+      "n": 525
+    },
+    "H07": {
+      "duration": 3.993,
+      "rms_db": -13.966,
+      "snr_est_db": 45.802,
+      "spectral_centroid_hz": 1433.883,
+      "speaking_rate_cps": 3.853,
+      "n": 195
+    },
+    "H08": {
+      "duration": 4.411,
+      "rms_db": -11.898,
+      "snr_est_db": 31.734,
+      "spectral_centroid_hz": 904.719,
+      "speaking_rate_cps": 3.928,
+      "n": 169
+    },
+    "H09": {
+      "duration": 3.975,
+      "rms_db": -9.35,
+      "snr_est_db": 29.435,
+      "spectral_centroid_hz": 1360.767,
+      "speaking_rate_cps": 4.272,
+      "n": 43
+    },
+    "H10": {
+      "duration": 2.67,
+      "rms_db": -13.626,
+      "snr_est_db": 38.503,
+      "spectral_centroid_hz": 1310.892,
+      "speaking_rate_cps": 3.092,
+      "n": 115
+    },
+    "H11": {
+      "duration": 3.22,
+      "rms_db": -11.472,
+      "snr_est_db": 40.232,
+      "spectral_centroid_hz": 937.743,
+      "speaking_rate_cps": 2.823,
+      "n": 115
+    },
+    "H12": {
+      "duration": 3.496,
+      "rms_db": -11.397,
+      "snr_est_db": 38.079,
+      "spectral_centroid_hz": 991.607,
+      "speaking_rate_cps": 3.597,
+      "n": 71
+    }
+  }
+}

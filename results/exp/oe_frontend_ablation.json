@@ -1,0 +1,149 @@
+{
+  "n_utts": 48,
+  "total_audio_sec": 224.23,
+  "variants": {
+    "OrigPhase_a2.00_clamp": {
+      "alpha": 2.0,
+      "mode": "orig",
+      "n_iter": 0,
+      "momentum": 0.0,
+      "zero_oob": false,
+      "sc_mean": 0.5179,
+      "dphi_rad_mean": 0.2882,
+      "single_thread_rtf": 0.001839,
+      "ms_per_utt": 8.59
+    },
+    "OrigPhase_a1.90_clamp": {
+      "alpha": 1.9,
+      "mode": "orig",
+      "n_iter": 0,
+      "momentum": 0.0,
+      "zero_oob": false,
+      "sc_mean": 0.603,
+      "dphi_rad_mean": 0.3305,
+      "single_thread_rtf": 0.001824,
+      "ms_per_utt": 8.52
+    },
+    "OrigPhase_a1.90_zero": {
+      "alpha": 1.9,
+      "mode": "orig",
+      "n_iter": 0,
+      "momentum": 0.0,
+      "zero_oob": true,
+      "sc_mean": 0.6036,
+      "dphi_rad_mean": 0.3332,
+      "single_thread_rtf": 0.002141,
+      "ms_per_utt": 10.0
+    },
+    "WarmGL4_a1.90_mu99": {
+      "alpha": 1.9,
+      "mode": "warm",
+      "n_iter": 4,
+      "momentum": 0.99,
+      "zero_oob": false,
+      "sc_mean": 0.3874,
+      "dphi_rad_mean": 0.9114,
+      "single_thread_rtf": 0.003764,
+      "ms_per_utt": 17.59
+    },
+    "WarmGL8_a1.90_mu99": {
+      "alpha": 1.9,
+      "mode": "warm",
+      "n_iter": 8,
+      "momentum": 0.99,
+      "zero_oob": false,
+      "sc_mean": 0.3266,
+      "dphi_rad_mean": 1.2006,
+      "single_thread_rtf": 0.00556,
+      "ms_per_utt": 25.97
+    },
+    "WarmGL8_a1.90_mu00": {
+      "alpha": 1.9,
+      "mode": "warm",
+      "n_iter": 8,
+      "momentum": 0.0,
+      "zero_oob": false,
+      "sc_mean": 0.3789,
+      "dphi_rad_mean": 0.8391,
+      "single_thread_rtf": 0.005285,
+      "ms_per_utt": 24.69
+    },
+    "WarmGL8_a2.00_mu99": {
+      "alpha": 2.0,
+      "mode": "warm",
+      "n_iter": 8,
+      "momentum": 0.99,
+      "zero_oob": false,
+      "sc_mean": 0.3748,
+      "dphi_rad_mean": 0.9324,
+      "single_thread_rtf": 0.005706,
+      "ms_per_utt": 26.65
+    },
+    "WarmGL8_a2.00_mu00": {
+      "alpha": 2.0,
+      "mode": "warm",
+      "n_iter": 8,
+      "momentum": 0.0,
+      "zero_oob": false,
+      "sc_mean": 0.3944,
+      "dphi_rad_mean": 0.6403,
+      "single_thread_rtf": 0.005388,
+      "ms_per_utt": 25.17
+    },
+    "RandFGL8_a2.00_mu99": {
+      "alpha": 2.0,
+      "mode": "rand",
+      "n_iter": 8,
+      "momentum": 0.99,
+      "zero_oob": false,
+      "sc_mean": 0.3825,
+      "dphi_rad_mean": 1.5729,
+      "single_thread_rtf": 0.005366,
+      "ms_per_utt": 25.07
+    },
+    "RandGL32_a2.00_mu99": {
+      "alpha": 2.0,
+      "mode": "rand",
+      "n_iter": 32,
+      "momentum": 0.99,
+      "zero_oob": false,
+      "sc_mean": 0.3568,
+      "dphi_rad_mean": 1.5724,
+      "single_thread_rtf": 0.015957,
+      "ms_per_utt": 74.54
+    },
+    "RandGL32_a2.00_mu00": {
+      "alpha": 2.0,
+      "mode": "rand",
+      "n_iter": 32,
+      "momentum": 0.0,
+      "zero_oob": false,
+      "sc_mean": 0.3705,
+      "dphi_rad_mean": 1.5729,
+      "single_thread_rtf": 0.015927,
+      "ms_per_utt": 74.4
+    },
+    "RandGL32_a1.90_mu99_clamp": {
+      "alpha": 1.9,
+      "mode": "rand",
+      "n_iter": 32,
+      "momentum": 0.99,
+      "zero_oob": false,
+      "sc_mean": 0.2834,
+      "dphi_rad_mean": 1.5717,
+      "single_thread_rtf": 0.015926,
+      "ms_per_utt": 74.4
+    },
+    "RandGL32_a1.90_mu99_zero": {
+      "alpha": 1.9,
+      "mode": "rand",
+      "n_iter": 32,
+      "momentum": 0.99,
+      "zero_oob": true,
+      "sc_mean": 0.2838,
+      "dphi_rad_mean": 1.5718,
+      "single_thread_rtf": 0.014812,
+      "ms_per_utt": 69.2
+    }
+  }
+}

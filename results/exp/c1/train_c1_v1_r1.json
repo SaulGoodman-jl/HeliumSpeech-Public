@@ -1,0 +1,502 @@
+{
+  "experiment": "Phase1C/AISHELL physics-counterfactual pre-distillation",
+  "schema_version": 1,
+  "model": "Qwen/Qwen3-ASR-1.7B-hf",
+  "model_path": "Qwen/Qwen3-ASR-1.7B",
+  "synth_tag": "c1_v1",
+  "run_tag": "c1_v1_r1",
+  "config": {
+    "command": "train",
+    "synth_tag": "c1_v1",
+    "run_tag": "c1_v1_r1",
+    "epochs": 2,
+    "batch_size": 4,
+    "grad_accum": 4,
+    "lr": 5e-05,
+    "weight_decay": 0.01,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "kl_temp": 1.5,
+    "lambda_kd": 1.0,
+    "lambda_air_kl": 0.2,
+    "lambda_ce": 0.0,
+    "skip_eos_kl": true,
+    "max_train_utts": 0,
+    "max_dev_utts": 300,
+    "eval_every_steps": 200,
+    "seed": 42,
+    "model_path": "Qwen/Qwen3-ASR-1.7B",
+    "smoke": false,
+    "device": "cuda:0",
+    "eval_batch_size": 32,
+    "max_new_tokens": 256,
+    "grad_norm": 1.0,
+    "warmup_ratio": 0.03,
+    "log_every": 20,
+    "tune_scope": "audio_only"
+  },
+  "split_audit": {
+    "manifest": "runs/aishell_synth/c1_v1/manifest.jsonl",
+    "train_speakers": [
+      "S0764",
+      "S0765",
+      "S0766",
+      "S0767",
+      "S0768",
+      "S0769",
+      "S0770",
+      "S0901",
+      "S0902",
+      "S0903",
+      "S0904",
+      "S0905",
+      "S0906",
+      "S0907",
+      "S0908",
+      "S0912",
+      "S0913",
+      "S0914"
+    ],
+    "dev_speakers": [
+      "S0915",
+      "S0916"
+    ],
+    "n_train_available": 6452,
+    "n_dev_available": 724,
+    "n_train_used": 6452,
+    "n_dev_used": 300,
+    "selection_split": "AISHELL speaker-held-out S0915/S0916",
+    "real_helium_utts_used": 0,
+    "real_helium_audio_used": false
+  },
+  "real_helium_utts_used": 0,
+  "real_helium_audio_used": false,
+  "trainable_parameters": {
+    "total_trainable": 10226688,
+    "audio_tower": 7077888,
+    "multi_modal_projector": 3148800,
+    "language_model": 0,
+    "lm_head": 0,
+    "other": 0,
+    "total_parameters": 2048279168,
+    "example_names": {
+      "audio_tower": [
+        "base_model.model.model.audio_tower.layers.0.self_attn.k_proj.lora_A.default.weight",
+        "base_model.model.model.audio_tower.layers.0.self_attn.k_proj.lora_B.default.weight",
+        "base_model.model.model.audio_tower.layers.0.self_attn.v_proj.lora_A.default.weight",
+        "base_model.model.model.audio_tower.layers.0.self_attn.v_proj.lora_B.default.weight",
+        "base_model.model.model.audio_tower.layers.0.self_attn.q_proj.lora_A.default.weight",
+        "base_model.model.model.audio_tower.layers.0.self_attn.q_proj.lora_B.default.weight",
+        "base_model.model.model.audio_tower.layers.0.self_attn.out_proj.lora_A.default.weight",
+        "base_model.model.model.audio_tower.layers.0.self_attn.out_proj.lora_B.default.weight"
+      ],
+      "multi_modal_projector": [
+        "base_model.model.model.multi_modal_projector.modules_to_save.default.linear_1.weight",
+        "base_model.model.model.multi_modal_projector.modules_to_save.default.linear_1.bias",
+        "base_model.model.model.multi_modal_projector.modules_to_save.default.linear_2.weight",
+        "base_model.model.model.multi_modal_projector.modules_to_save.default.linear_2.bias"
+      ]
+    }
+  },
+  "preflight": {
+    "freeze_isolation": {
+      "passed": true,
+      "total_trainable": 10226688,
+      "audio_tower": 7077888,
+      "multi_modal_projector": 3148800,
+      "language_model": 0,
+      "lm_head": 0,
+      "other": 0,
+      "total_parameters": 2048279168,
+      "example_names": {
+        "audio_tower": [
+          "base_model.model.model.audio_tower.layers.0.self_attn.k_proj.lora_A.default.weight",
+          "base_model.model.model.audio_tower.layers.0.self_attn.k_proj.lora_B.default.weight",
+          "base_model.model.model.audio_tower.layers.0.self_attn.v_proj.lora_A.default.weight",
+          "base_model.model.model.audio_tower.layers.0.self_attn.v_proj.lora_B.default.weight",
+          "base_model.model.model.audio_tower.layers.0.self_attn.q_proj.lora_A.default.weight",
+          "base_model.model.model.audio_tower.layers.0.self_attn.q_proj.lora_B.default.weight",
+          "base_model.model.model.audio_tower.layers.0.self_attn.out_proj.lora_A.default.weight",
+          "base_model.model.model.audio_tower.layers.0.self_attn.out_proj.lora_B.default.weight"
+        ],
+        "multi_modal_projector": [
+          "base_model.model.model.multi_modal_projector.modules_to_save.default.linear_1.weight",
+          "base_model.model.model.multi_modal_projector.modules_to_save.default.linear_1.bias",
+          "base_model.model.model.multi_modal_projector.modules_to_save.default.linear_2.weight",
+          "base_model.model.model.multi_modal_projector.modules_to_save.default.linear_2.bias"
+        ]
+      }
+    },
+    "disable_adapter_equivalence": {
+      "passed": true,
+      "uids": [
+        "BAC009S0764W0121",
+        "BAC009S0764W0122"
+      ],
+      "max_abs_diff": 0.0,
+      "threshold": 0.001
+    },
+    "label_alignment": {
+      "passed": true,
+      "uid": "BAC009S0764W0121",
+      "checked_tokens": 7
+    }
+  },
+  "train": {
+    "best_dir": "checkpoints/c1/c1_v1_r1/best_adapter",
+    "best_epoch": 2,
+    "best_step": 808,
+    "best_dev_cer": 0.03307657453556864,
+    "history": [
+      {
+        "epoch": 0,
+        "step": 0,
+        "phase": "zero_shot",
+        "dev": {
+          "n": 300,
+          "cer": 0.048482102401449935,
+          "sub": 197,
+          "del": 5,
+          "ins": 12,
+          "ref_len": 4414,
+          "sub_rate": 0.044630720434979614,
+          "del_rate": 0.0011327594019030357,
+          "ins_rate": 0.002718622564567286,
+          "n_empty": 0,
+          "n_nonempty": 300,
+          "empty_rate": 0.0,
+          "cjk_rate": 1.0,
+          "by_speaker": {
+            "S0915": {
+              "cer": 0.05471956224350205,
+              "sub": 105,
+              "del": 4,
+              "ins": 11,
+              "ref_len": 2193,
+              "n_utt": 150,
+              "sub_rate": 0.047879616963064295,
+              "del_rate": 0.001823985408116735,
+              "ins_rate": 0.005015959872321021,
+              "ci95_low": 0.038989090218598414,
+              "ci95_high": 0.07298959679640654
+            },
+            "S0916": {
+              "cer": 0.042323277802791534,
+              "sub": 92,
+              "del": 1,
+              "ins": 1,
+              "ref_len": 2221,
+              "n_utt": 150,
+              "sub_rate": 0.041422782530391715,
+              "del_rate": 0.00045024763619990995,
+              "ins_rate": 0.00045024763619990995,
+              "ci95_low": 0.028616417964147264,
+              "ci95_high": 0.05861218361218361
+            }
+          }
+        }
+      },
+      {
+        "epoch": 1,
+        "step": 200,
+        "phase": "periodic",
+        "dev": {
+          "n": 300,
+          "cer": 0.03624830086089714,
+          "sub": 149,
+          "del": 4,
+          "ins": 7,
+          "ref_len": 4414,
+          "sub_rate": 0.033756230176710464,
+          "del_rate": 0.0009062075215224287,
+          "ins_rate": 0.0015858631626642502,
+          "n_empty": 0,
+          "n_nonempty": 300,
+          "empty_rate": 0.0,
+          "cjk_rate": 1.0,
+          "by_speaker": {
+            "S0915": {
+              "cer": 0.04970360237118103,
+              "sub": 100,
+              "del": 3,
+              "ins": 6,
+              "ref_len": 2193,
+              "n_utt": 150,
+              "sub_rate": 0.045599635202918376,
+              "del_rate": 0.0013679890560875513,
+              "ins_rate": 0.0027359781121751026,
+              "ci95_low": 0.03462749304687214,
+              "ci95_high": 0.06487282790309104
+            },
+            "S0916": {
+              "cer": 0.02296262944619541,
+              "sub": 49,
+              "del": 1,
+              "ins": 1,
+              "ref_len": 2221,
+              "n_utt": 150,
+              "sub_rate": 0.022062134173795586,
+              "del_rate": 0.00045024763619990995,
+              "ins_rate": 0.00045024763619990995,
+              "ci95_low": 0.014724728297074554,
+              "ci95_high": 0.03227397267993939
+            }
+          }
+        }
+      },
+      {
+        "epoch": 1,
+        "step": 400,
+        "phase": "periodic",
+        "dev": {
+          "n": 300,
+          "cer": 0.037607612143180785,
+          "sub": 151,
+          "del": 6,
+          "ins": 9,
+          "ref_len": 4414,
+          "sub_rate": 0.03420933393747168,
+          "del_rate": 0.001359311282283643,
+          "ins_rate": 0.0020389669234254643,
+          "n_empty": 0,
+          "n_nonempty": 300,
+          "empty_rate": 0.0,
+          "cjk_rate": 1.0,
+          "by_speaker": {
+            "S0915": {
+              "cer": 0.050159598723210214,
+              "sub": 98,
+              "del": 4,
+              "ins": 8,
+              "ref_len": 2193,
+              "n_utt": 150,
+              "sub_rate": 0.04468764249886001,
+              "del_rate": 0.001823985408116735,
+              "ins_rate": 0.00364797081623347,
+              "ci95_low": 0.034030778989378715,
+              "ci95_high": 0.0662569074126842
+            },
+            "S0916": {
+              "cer": 0.025213867627194957,
+              "sub": 53,
+              "del": 2,
+              "ins": 1,
+              "ref_len": 2221,
+              "n_utt": 150,
+              "sub_rate": 0.023863124718595228,
+              "del_rate": 0.0009004952723998199,
+              "ins_rate": 0.00045024763619990995,
+              "ci95_low": 0.015769614533276754,
+              "ci95_high": 0.03546096299256968
+            }
+          }
+        }
+      },
+      {
+        "epoch": 1,
+        "step": 404,
+        "phase": "epoch_end",
+        "dev": {
+          "n": 300,
+          "cer": 0.03670140462165836,
+          "sub": 147,
+          "del": 6,
+          "ins": 9,
+          "ref_len": 4414,
+          "sub_rate": 0.03330312641594925,
+          "del_rate": 0.001359311282283643,
+          "ins_rate": 0.0020389669234254643,
+          "n_empty": 0,
+          "n_nonempty": 300,
+          "empty_rate": 0.0,
+          "cjk_rate": 1.0,
+          "by_speaker": {
+            "S0915": {
+              "cer": 0.04970360237118103,
+              "sub": 96,
+              "del": 5,
+              "ins": 8,
+              "ref_len": 2193,
+              "n_utt": 150,
+              "sub_rate": 0.04377564979480164,
+              "del_rate": 0.002279981760145919,
+              "ins_rate": 0.00364797081623347,
+              "ci95_low": 0.034145207284668064,
+              "ci95_high": 0.06573652809475092
+            },
+            "S0916": {
+              "cer": 0.023863124718595228,
+              "sub": 51,
+              "del": 1,
+              "ins": 1,
+              "ref_len": 2221,
+              "n_utt": 150,
+              "sub_rate": 0.02296262944619541,
+              "del_rate": 0.00045024763619990995,
+              "ins_rate": 0.00045024763619990995,
+              "ci95_low": 0.015165686612166763,
+              "ci95_high": 0.03356328352824459
+            }
+          }
+        }
+      },
+      {
+        "epoch": 2,
+        "step": 600,
+        "phase": "periodic",
+        "dev": {
+          "n": 300,
+          "cer": 0.033756230176710464,
+          "sub": 138,
+          "del": 4,
+          "ins": 7,
+          "ref_len": 4414,
+          "sub_rate": 0.031264159492523785,
+          "del_rate": 0.0009062075215224287,
+          "ins_rate": 0.0015858631626642502,
+          "n_empty": 0,
+          "n_nonempty": 300,
+          "empty_rate": 0.0,
+          "cjk_rate": 1.0,
+          "by_speaker": {
+            "S0915": {
+              "cer": 0.04605563155494756,
+              "sub": 92,
+              "del": 3,
+              "ins": 6,
+              "ref_len": 2193,
+              "n_utt": 150,
+              "sub_rate": 0.041951664386684906,
+              "del_rate": 0.0013679890560875513,
+              "ins_rate": 0.0027359781121751026,
+              "ci95_low": 0.03128733452238234,
+              "ci95_high": 0.061682574843096014
+            },
+            "S0916": {
+              "cer": 0.021611886537595677,
+              "sub": 46,
+              "del": 1,
+              "ins": 1,
+              "ref_len": 2221,
+              "n_utt": 150,
+              "sub_rate": 0.020711391265195857,
+              "del_rate": 0.00045024763619990995,
+              "ins_rate": 0.00045024763619990995,
+              "ci95_low": 0.014490957540607795,
+              "ci95_high": 0.02949193670330092
+            }
+          }
+        }
+      },
+      {
+        "epoch": 2,
+        "step": 800,
+        "phase": "periodic",
+        "dev": {
+          "n": 300,
+          "cer": 0.03420933393747168,
+          "sub": 137,
+          "del": 4,
+          "ins": 10,
+          "ref_len": 4414,
+          "sub_rate": 0.03103760761214318,
+          "del_rate": 0.0009062075215224287,
+          "ins_rate": 0.0022655188038060714,
+          "n_empty": 0,
+          "n_nonempty": 300,
+          "empty_rate": 0.0,
+          "cjk_rate": 1.0,
+          "by_speaker": {
+            "S0915": {
+              "cer": 0.04514363885088919,
+              "sub": 87,
+              "del": 3,
+              "ins": 9,
+              "ref_len": 2193,
+              "n_utt": 150,
+              "sub_rate": 0.03967168262653899,
+              "del_rate": 0.0013679890560875513,
+              "ins_rate": 0.004103967168262654,
+              "ci95_low": 0.030917865610671492,
+              "ci95_high": 0.06005763383070504
+            },
+            "S0916": {
+              "cer": 0.02341287708239532,
+              "sub": 50,
+              "del": 1,
+              "ins": 1,
+              "ref_len": 2221,
+              "n_utt": 150,
+              "sub_rate": 0.0225123818099955,
+              "del_rate": 0.00045024763619990995,
+              "ins_rate": 0.00045024763619990995,
+              "ci95_low": 0.015533715107267759,
+              "ci95_high": 0.03172636745050198
+            }
+          }
+        }
+      },
+      {
+        "epoch": 2,
+        "step": 808,
+        "phase": "epoch_end",
+        "dev": {
+          "n": 300,
+          "cer": 0.03307657453556864,
+          "sub": 134,
+          "del": 4,
+          "ins": 8,
+          "ref_len": 4414,
+          "sub_rate": 0.03035795197100136,
+          "del_rate": 0.0009062075215224287,
+          "ins_rate": 0.0018124150430448573,
+          "n_empty": 0,
+          "n_nonempty": 300,
+          "empty_rate": 0.0,
+          "cjk_rate": 1.0,
+          "by_speaker": {
+            "S0915": {
+              "cer": 0.04468764249886001,
+              "sub": 88,
+              "del": 3,
+              "ins": 7,
+              "ref_len": 2193,
+              "n_utt": 150,
+              "sub_rate": 0.04012767897856817,
+              "del_rate": 0.0013679890560875513,
+              "ins_rate": 0.0031919744642042863,
+              "ci95_low": 0.02963134550504823,
+              "ci95_high": 0.060374504583775156
+            },
+            "S0916": {
+              "cer": 0.021611886537595677,
+              "sub": 46,
+              "del": 1,
+              "ins": 1,
+              "ref_len": 2221,
+              "n_utt": 150,
+              "sub_rate": 0.020711391265195857,
+              "del_rate": 0.00045024763619990995,
+              "ins_rate": 0.00045024763619990995,
+              "ci95_low": 0.014490957540607795,
+              "ci95_high": 0.02949193670330092
+            }
+          }
+        }
+      }
+    ],
+    "optimizer_steps": 808,
+    "mean_step_seconds": 1.0034695722838163,
+    "peak_gpu_allocated_gib": 11.53555679321289,
+    "peak_gpu_reserved_gib": 13.619140625,
+    "alignment": {
+      "checked_batches": 3226,
+      "checked_tokens": 125106,
+      "passed": true
+    },
+    "finite_loss_checks": 3226
+  },
+  "smoke_assertions": null,
+  "generated_at": "2026-12-05T23:45:48+08:00"
+}

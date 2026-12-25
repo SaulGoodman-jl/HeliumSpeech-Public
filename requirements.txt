@@ -1,0 +1,5 @@
+# Minimal dependencies for corpus-free verification & figure regeneration (bash reproduce.sh)
+# Python >= 3.10 recommended
+numpy>=1.24
+scipy>=1.10
+matplotlib>=3.7

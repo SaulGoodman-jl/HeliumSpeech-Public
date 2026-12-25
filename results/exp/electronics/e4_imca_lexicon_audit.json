@@ -1,0 +1,277 @@
+{
+  "base_hybrid_no_lexicon": {
+    "full_2584": {
+      "micro": 8.88,
+      "macro4": 11.3,
+      "macro3": 9.39,
+      "by_group": {
+        "G100": 4.82,
+        "G120": 4.78,
+        "G110": 18.56,
+        "G83": 17.03
+      },
+      "h09_cer": 11.32
+    },
+    "paired_2269": {
+      "micro": 7.97,
+      "macro4": 10.37,
+      "macro3": 8.88
+    },
+    "vs_base_hybrid": {
+      "p_cl_macro4": 1.0,
+      "n_improved_speakers": 0,
+      "wilcoxon_p": 1.0
+    },
+    "non_g110_false_pos_acronyms": {
+      "n_utts_with_spurious_imca": 0,
+      "examples": []
+    },
+    "g110_safety_entities": {
+      "n_g110": 494,
+      "acronyms": {
+        "matched": 136,
+        "ref_total": 462,
+        "hyp_false_pos": 0,
+        "recall": 0.2944,
+        "precision": 1.0,
+        "miss_rate": 0.7056
+      },
+      "numerals": {
+        "matched": 699,
+        "ref_total": 819,
+        "hyp_false_pos": 83,
+        "recall": 0.8535,
+        "precision": 0.8939,
+        "miss_rate": 0.1465
+      },
+      "polarity_state": {
+        "matched": 333,
+        "ref_total": 351,
+        "hyp_false_pos": 6,
+        "recall": 0.9487,
+        "precision": 0.9823,
+        "miss_rate": 0.0513
+      },
+      "tail_risk_utt_cer": {
+        "mean": 0.1908,
+        "p50": 0.1667,
+        "p90": 0.4167,
+        "p95": 0.5,
+        "p99": 0.75,
+        "max": 1.0
+      }
+    }
+  },
+  "imca_lexicon_raw": {
+    "full_2584": {
+      "micro": 8.59,
+      "macro4": 10.88,
+      "macro3": 8.96,
+      "by_group": {
+        "G100": 5.04,
+        "G120": 4.9,
+        "G110": 16.95,
+        "G83": 16.62
+      },
+      "h09_cer": 11.75
+    },
+    "paired_2269": {
+      "micro": 7.67,
+      "macro4": 9.87,
+      "macro3": 8.4
+    },
+    "vs_base_hybrid": {
+      "p_cl_macro4": 0.1328,
+      "n_improved_speakers": 5,
+      "wilcoxon_p": 0.791
+    },
+    "non_g110_false_pos_acronyms": {
+      "n_utts_with_spurious_imca": 0,
+      "examples": []
+    },
+    "g110_safety_entities": {
+      "n_g110": 494,
+      "acronyms": {
+        "matched": 211,
+        "ref_total": 462,
+        "hyp_false_pos": 3,
+        "recall": 0.4567,
+        "precision": 0.986,
+        "miss_rate": 0.5433
+      },
+      "numerals": {
+        "matched": 700,
+        "ref_total": 819,
+        "hyp_false_pos": 97,
+        "recall": 0.8547,
+        "precision": 0.8783,
+        "miss_rate": 0.1453
+      },
+      "polarity_state": {
+        "matched": 335,
+        "ref_total": 351,
+        "hyp_false_pos": 6,
+        "recall": 0.9544,
+        "precision": 0.9824,
+        "miss_rate": 0.0456
+      },
+      "tail_risk_utt_cer": {
+        "mean": 0.175,
+        "p50": 0.1429,
+        "p90": 0.4152,
+        "p95": 0.5,
+        "p99": 0.669,
+        "max": 1.0
+      }
+    }
+  },
+  "imca_lexicon_std_gate": {
+    "full_2584": {
+      "micro": 8.53,
+      "macro4": 10.88,
+      "macro3": 8.89,
+      "by_group": {
+        "G100": 4.88,
+        "G120": 4.76,
+        "G110": 17.04,
+        "G83": 16.82
+      },
+      "h09_cer": 11.75
+    },
+    "paired_2269": {
+      "micro": 7.63,
+      "macro4": 9.92,
+      "macro3": 8.36
+    },
+    "vs_base_hybrid": {
+      "p_cl_macro4": 0.184,
+      "n_improved_speakers": 6,
+      "wilcoxon_p": 0.5693
+    },
+    "non_g110_false_pos_acronyms": {
+      "n_utts_with_spurious_imca": 0,
+      "examples": []
+    },
+    "g110_safety_entities": {
+      "n_g110": 494,
+      "acronyms": {
+        "matched": 210,
+        "ref_total": 462,
+        "hyp_false_pos": 3,
+        "recall": 0.4545,
+        "precision": 0.9859,
+        "miss_rate": 0.5455
+      },
+      "numerals": {
+        "matched": 700,
+        "ref_total": 819,
+        "hyp_false_pos": 96,
+        "recall": 0.8547,
+        "precision": 0.8794,
+        "miss_rate": 0.1453
+      },
+      "polarity_state": {
+        "matched": 335,
+        "ref_total": 351,
+        "hyp_false_pos": 6,
+        "recall": 0.9544,
+        "precision": 0.9824,
+        "miss_rate": 0.0456
+      },
+      "tail_risk_utt_cer": {
+        "mean": 0.1762,
+        "p50": 0.1429,
+        "p90": 0.425,
+        "p95": 0.5,
+        "p99": 0.7168,
+        "max": 1.0
+      }
+    }
+  },
+  "imca_lexicon_safety_guard": {
+    "full_2584": {
+      "micro": 8.62,
+      "macro4": 10.98,
+      "macro3": 9.01,
+      "by_group": {
+        "G100": 4.9,
+        "G120": 4.77,
+        "G110": 17.37,
+        "G83": 16.88
+      },
+      "h09_cer": 12.84
+    },
+    "paired_2269": {
+      "micro": 7.71,
+      "macro4": 10.02,
+      "macro3": 8.48
+    },
+    "vs_base_hybrid": {
+      "p_cl_macro4": 0.3292,
+      "n_improved_speakers": 6,
+      "wilcoxon_p": 0.791
+    },
+    "non_g110_false_pos_acronyms": {
+      "n_utts_with_spurious_imca": 0,
+      "examples": []
+    },
+    "g110_safety_entities": {
+      "n_g110": 494,
+      "acronyms": {
+        "matched": 208,
+        "ref_total": 462,
+        "hyp_false_pos": 3,
+        "recall": 0.4502,
+        "precision": 0.9858,
+        "miss_rate": 0.5498
+      },
+      "numerals": {
+        "matched": 698,
+        "ref_total": 819,
+        "hyp_false_pos": 107,
+        "recall": 0.8523,
+        "precision": 0.8671,
+        "miss_rate": 0.1477
+      },
+      "polarity_state": {
+        "matched": 335,
+        "ref_total": 351,
+        "hyp_false_pos": 6,
+        "recall": 0.9544,
+        "precision": 0.9824,
+        "miss_rate": 0.0456
+      },
+      "tail_risk_utt_cer": {
+        "mean": 0.1801,
+        "p50": 0.1429,
+        "p90": 0.4286,
+        "p95": 0.5,
+        "p99": 0.7168,
+        "max": 1.0
+      }
+    }
+  },
+  "g110_worsened_vs_primary": {
+    "base_hybrid": {
+      "n_improved": 99,
+      "n_worsened": 21,
+      "numeral_corrupted_count": 1,
+      "polarity_corrupted_count": 2,
+      "n_worst_cases_redacted": 21
+    },
+    "imca_std_gate": {
+      "n_improved": 152,
+      "n_worsened": 9,
+      "numeral_corrupted_count": 1,
+      "polarity_corrupted_count": 0,
+      "n_worst_cases_redacted": 9
+    },
+    "imca_safety_guard": {
+      "n_improved": 140,
+      "n_worsened": 8,
+      "numeral_corrupted_count": 1,
+      "polarity_corrupted_count": 0,
+      "n_worst_cases_redacted": 8
+    }
+  }
+}

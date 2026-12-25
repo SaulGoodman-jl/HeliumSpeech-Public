@@ -1,0 +1,127 @@
+{
+  "n_utt": 48,
+  "total_audio_sec": 208.74,
+  "variants": {
+    "OrigPhase_a2.00_clamp": {
+      "alpha": 2.0,
+      "mode": "orig",
+      "n_iter": 0,
+      "momentum": 0.0,
+      "zero_oob": false,
+      "single_thread_rtf": 0.001312,
+      "ms_per_utt": 5.71,
+      "stft_sc": 0.5183,
+      "dphi_rad": 0.288
+    },
+    "WarmGL4_a2.00_mu99": {
+      "alpha": 2.0,
+      "mode": "warm",
+      "n_iter": 4,
+      "momentum": 0.99,
+      "zero_oob": false,
+      "single_thread_rtf": 0.002986,
+      "ms_per_utt": 12.99,
+      "stft_sc": 0.3967,
+      "dphi_rad": 0.703
+    },
+    "WarmGL8_a2.00_mu99": {
+      "alpha": 2.0,
+      "mode": "warm",
+      "n_iter": 8,
+      "momentum": 0.99,
+      "zero_oob": false,
+      "single_thread_rtf": 0.004594,
+      "ms_per_utt": 19.98,
+      "stft_sc": 0.3743,
+      "dphi_rad": 0.931
+    },
+    "WarmGL8_a2.00_mu00": {
+      "alpha": 2.0,
+      "mode": "warm",
+      "n_iter": 8,
+      "momentum": 0.0,
+      "zero_oob": false,
+      "single_thread_rtf": 0.004473,
+      "ms_per_utt": 19.45,
+      "stft_sc": 0.3934,
+      "dphi_rad": 0.639
+    },
+    "RandFGL8_a2.00_mu99": {
+      "alpha": 2.0,
+      "mode": "rand",
+      "n_iter": 8,
+      "momentum": 0.99,
+      "zero_oob": false,
+      "single_thread_rtf": 0.004518,
+      "ms_per_utt": 19.65,
+      "stft_sc": 0.3825,
+      "dphi_rad": 1.569
+    },
+    "WarmGL16_a2.00_mu99": {
+      "alpha": 2.0,
+      "mode": "warm",
+      "n_iter": 16,
+      "momentum": 0.99,
+      "zero_oob": false,
+      "single_thread_rtf": 0.007676,
+      "ms_per_utt": 33.38,
+      "stft_sc": 0.3614,
+      "dphi_rad": 1.115
+    },
+    "RandGL32_a2.00_clamp": {
+      "alpha": 2.0,
+      "mode": "rand",
+      "n_iter": 32,
+      "momentum": 0.99,
+      "zero_oob": false,
+      "single_thread_rtf": 0.014547,
+      "ms_per_utt": 63.26,
+      "stft_sc": 0.3571,
+      "dphi_rad": 1.573
+    },
+    "OrigPhase_a1.90_zero": {
+      "alpha": 1.9,
+      "mode": "orig",
+      "n_iter": 0,
+      "momentum": 0.0,
+      "zero_oob": true,
+      "single_thread_rtf": 0.001387,
+      "ms_per_utt": 6.03,
+      "stft_sc": 0.6066,
+      "dphi_rad": 0.335
+    },
+    "WarmGL8_a1.90_mu99": {
+      "alpha": 1.9,
+      "mode": "warm",
+      "n_iter": 8,
+      "momentum": 0.99,
+      "zero_oob": false,
+      "single_thread_rtf": 0.00458,
+      "ms_per_utt": 19.92,
+      "stft_sc": 0.3254,
+      "dphi_rad": 1.188
+    },
+    "RandGL32_a1.90_clamp": {
+      "alpha": 1.9,
+      "mode": "rand",
+      "n_iter": 32,
+      "momentum": 0.99,
+      "zero_oob": false,
+      "single_thread_rtf": 0.014467,
+      "ms_per_utt": 62.91,
+      "stft_sc": 0.2837,
+      "dphi_rad": 1.573
+    },
+    "RandGL32_a1.90_zero": {
+      "alpha": 1.9,
+      "mode": "rand",
+      "n_iter": 32,
+      "momentum": 0.99,
+      "zero_oob": true,
+      "single_thread_rtf": 0.014727,
+      "ms_per_utt": 64.04,
+      "stft_sc": 0.2845,
+      "dphi_rad": 1.573
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "description": "Pre-aggregated mean per-diver calibration duration (minutes) for Fig. 4a, enabling corpus-free figure regeneration.",
+  "mean_cal_minutes_by_tag": {
+    "oe_sp50_chrono_k10": 0.7463,
+    "oe_sp50_chrono_k20": 1.4908,
+    "oe_sp50_chrono_k40": 2.8937,
+    "oe_sp50_chrono_k80": 4.8588,
+    "oe_sp50_chrono_full": 7.8965
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "n_unseen_total": 1295,
+  "n_unseen_paired": 1104,
+  "unseen_1295": {
+    "RandGL32_a1.90_ZS": {
+      "n_utts": 1295,
+      "micro": 12.82,
+      "macro4": 17.7,
+      "macro3": 12.55,
+      "by_group": {
+        "G100": 9.61,
+        "G120": 6.22,
+        "G110": 21.83,
+        "G83": 33.13
+      }
+    },
+    "Causal_TTA17_ROVER_pure": {
+      "n_utts": 1295,
+      "micro": 11.46,
+      "macro4": 15.76,
+      "macro3": 11.68,
+      "by_group": {
+        "G100": 9.61,
+        "G120": 5.38,
+        "G110": 20.06,
+        "G83": 28.01
+      }
+    },
+    "ZeroTrain_27v_Qwen4": {
+      "n_utts": 1295,
+      "micro": 10.19,
+      "macro4": 13.54,
+      "macro3": 10.46,
+      "by_group": {
+        "G100": 7.2,
+        "G120": 4.9,
+        "G110": 19.3,
+        "G83": 22.77
+      }
+    },
+    "Causal_Hybrid_Raw": {
+      "n_utts": 1295,
+      "micro": 10.13,
+      "macro4": 13.26,
+      "macro3": 10.65,
+      "by_group": {
+        "G100": 8.22,
+        "G120": 5.1,
+        "G110": 18.63,
+        "G83": 21.1
+      },
+      "vs_ref": {
+        "delta_macro4_pp": -0.28,
+        "p_cl": 0.5632,
+        "n_improved_speakers": 4,
+        "wilcoxon_p": 0.791
+      }
+    },
+    "Causal_Hybrid_Gated_vs_ZT27": {
+      "n_utts": 1295,
+      "micro": 9.86,
+      "macro4": 12.94,
+      "macro3": 10.36,
+      "by_group": {
+        "G100": 7.69,
+        "G120": 4.86,
+        "G110": 18.54,
+        "G83": 20.66
+      },
+      "vs_ref": {
+        "delta_macro4_pp": -0.6,
+        "p_cl": 0.1708,
+        "n_improved_speakers": 6,
+        "wilcoxon_p": 0.8984
+      }
+    },
+    "Causal_Hybrid_Gated_vs_Transductive": {
+      "n_utts": 1295,
+      "micro": 9.86,
+      "macro4": 12.94,
+      "macro3": 10.36,
+      "by_group": {
+        "G100": 7.69,
+        "G120": 4.86,
+        "G110": 18.54,
+        "G83": 20.66
+      },
+      "vs_ref": {
+        "delta_macro4_pp": -0.5,
+        "p_cl": 0.3852,
+        "n_improved_speakers": 4,
+        "wilcoxon_p": 0.6221
+      }
+    },
+    "Transductive_Hybrid_Gated": {
+      "n_utts": 1295,
+      "micro": 10.04,
+      "macro4": 13.44,
+      "macro3": 10.29,
+      "by_group": {
+        "G100": 7.11,
+        "G120": 4.74,
+        "G110": 19.0,
+        "G83": 22.88
+      },
+      "vs_ref": {
+        "delta_macro4_pp": -0.1,
+        "p_cl": 0.2642,
+        "n_improved_speakers": 9,
+        "wilcoxon_p": 0.2036
+      }
+    }
+  },
+  "unseen_paired": {
+    "Normal_Air_ZS": {
+      "n_utts": 1104,
+      "micro": 8.77,
+      "macro4": 12.4,
+      "macro3": 8.46,
+      "by_group": {
+        "G100": 4.9,
+        "G120": 4.94,
+        "G110": 15.54,
+        "G83": 24.2
+      }
+    },
+    "Normal_Air_Qwen4_GEC": {
+      "n_utts": 1104,
+      "micro": 7.18,
+      "macro4": 8.95,
+      "macro3": 7.82,
+      "by_group": {
+        "G100": 4.21,
+        "G120": 4.37,
+        "G110": 14.88,
+        "G83": 12.32
+      }
+    },
+    "ZeroTrain_27v_Qwen4": {
+      "n_utts": 1104,
+      "micro": 9.05,
+      "macro4": 12.71,
+      "macro3": 9.72,
+      "by_group": {
+        "G100": 6.42,
+        "G120": 4.52,
+        "G110": 18.22,
+        "G83": 21.68
+      },
+      "vs_ref": {
+        "delta_macro4_pp": 0.31,
+        "p_cl": 0.629,
+        "n_improved_speakers": 7,
+        "wilcoxon_p": 0.9697
+      }
+    },
+    "Causal_Hybrid_Gated_vs_AirZS": {
+      "n_utts": 1104,
+      "micro": 8.78,
+      "macro4": 12.06,
+      "macro3": 9.75,
+      "by_group": {
+        "G100": 6.91,
+        "G120": 4.46,
+        "G110": 17.88,
+        "G83": 19.01
+      },
+      "vs_ref": {
+        "delta_macro4_pp": -0.34,
+        "p_cl": 0.7992,
+        "n_improved_speakers": 6,
+        "wilcoxon_p": 0.791
+      }
+    },
+    "Causal_Hybrid_Gated_vs_ZT27": {
+      "n_utts": 1104,
+      "micro": 8.78,
+      "macro4": 12.06,
+      "macro3": 9.75,
+      "by_group": {
+        "G100": 6.91,
+        "G120": 4.46,
+        "G110": 17.88,
+        "G83": 19.01
+      },
+      "vs_ref": {
+        "delta_macro4_pp": -0.65,
+        "p_cl": 0.2154,
+        "n_improved_speakers": 6,
+        "wilcoxon_p": 0.9658
+      }
+    },
+    "Transductive_Hybrid_Gated": {
+      "n_utts": 1104,
+      "micro": 8.83,
+      "macro4": 12.39,
+      "macro3": 9.55,
+      "by_group": {
+        "G100": 6.42,
+        "G120": 4.37,
+        "G110": 17.85,
+        "G83": 20.94
+      },
+      "vs_ref": {
+        "delta_macro4_pp": -0.01,
+        "p_cl": 0.9818,
+        "n_improved_speakers": 7,
+        "wilcoxon_p": 0.791
+      }
+    }
+  }
+}

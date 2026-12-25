@@ -1,0 +1,15 @@
+# Full dependencies for running the end-to-end GPU ASR, TTA, and GEC pipeline
+# (Requires authorized access to the HeliumSpeech corpus and/or public AISHELL-1)
+-r requirements.txt
+
+torch>=2.2
+transformers>=4.46
+peft>=0.12
+librosa>=0.10
+soundfile>=0.12
+pypinyin>=0.51
+modelscope>=1.18
+requests>=2.31
+# Optional external packages for specific stages:
+#   - FireRedASR2-AED (multi-view heterogeneous ROVER): install per upstream repository
+#   - Local GEC serving (Mode II): Ollama serving qwen4:35b-a3b (Q4_K_M) / qwen3.8:27b (Q4_K_M)
