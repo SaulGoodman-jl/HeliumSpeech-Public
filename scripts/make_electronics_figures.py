@@ -336,7 +336,7 @@ def make_fig1_spectrogram_psd(utts: Optional[list]) -> None:
     valid_plot = freqs <= (8.0 / 1.90 - 0.03)
     ax4.plot(freqs[valid_plot], psd_unw[valid_plot], "-", color=C_BLUE, lw=1.55, label="Unwarped (α = 1.90)")
     ax4.axvline(8.0 / 1.90, color=C_BLUE, ls=":", lw=0.95, alpha=0.85)
-    ax4.text(4.36, -1.5, "4.21 kHz\nzero-fill", fontsize=5.8, color=C_BLUE, va="top", fontweight="bold")
+    ax4.text(4.38, -8.2, "4.21 kHz\nzero-fill", fontsize=5.6, color=C_BLUE, ha="left", va="top", fontweight="bold")
     ax4.set_xlim(0.0, 8.0)
     ax4.set_ylim(-35.0, 2.0)
     ax4.set_xticks([0, 2, 4, 6, 8])
@@ -344,7 +344,7 @@ def make_fig1_spectrogram_psd(utts: Optional[list]) -> None:
     ax4.set_ylabel("Norm. Mean PSD (dB)", fontsize=6.9)
     ax4.set_title("(d) Corpus-Wide LTAS", fontsize=7.2, pad=4)
     ax4.grid(True)
-    ax4.legend(loc="lower left", frameon=True, framealpha=0.95, fontsize=5.7, handlelength=1.4)
+    ax4.legend(loc="upper right", frameon=True, framealpha=0.95, fontsize=5.2, handlelength=1.25, borderpad=0.35, labelspacing=0.25)
 
     save_fig(fig, "fig1_spectrogram_psd")
 
@@ -353,18 +353,18 @@ def make_fig1_spectrogram_psd(utts: Optional[list]) -> None:
 # Figure 2: Dual-Mode Architecture Diagram
 # ========================================================================= #
 def make_fig2_architecture(stats_v2: dict[str, Any], bs1: dict[str, Any]) -> None:
-    fig, ax = plt.subplots(figsize=(7.22, 2.75))
-    ax.set_xlim(0, 120)
-    ax.set_ylim(0, 48)
+    fig, ax = plt.subplots(figsize=(7.22, 2.78))
+    ax.set_xlim(0, 130)
+    ax.set_ylim(0, 48.5)
     ax.axis("off")
 
     band1 = FancyBboxPatch(
-        (45.5, 25.5), 73.8, 21.0,
+        (51.0, 26.0), 78.3, 21.0,
         boxstyle="round,pad=0.5,rounding_size=1.3",
         facecolor="#E9F7F1", edgecolor=C_GREEN, linewidth=1.0, zorder=0
     )
     band2 = FancyBboxPatch(
-        (45.5, 1.5), 73.8, 22.0,
+        (51.0, 1.5), 78.3, 22.0,
         boxstyle="round,pad=0.5,rounding_size=1.3",
         facecolor="#EAF3FA", edgecolor=C_BLUE, linewidth=1.0, zorder=0
     )
@@ -372,14 +372,14 @@ def make_fig2_architecture(stats_v2: dict[str, Any], bs1: dict[str, Any]) -> Non
     ax.add_patch(band2)
 
     ax.text(
-        46.8, 45.2,
+        52.3, 45.7,
         "Mode I: Live Chamber–Surface Link (Zero Target Transcripts, BS = 1)",
-        fontsize=6.7, fontweight="bold", color="#00664A", va="top"
+        fontsize=6.6, fontweight="bold", color="#00664A", va="top"
     )
     ax.text(
-        46.8, 22.3,
+        52.3, 22.3,
         "Mode II: Post-Dive Archiving (Decoupled Hybrid + Opaque-ID Local GEC)",
-        fontsize=6.7, fontweight="bold", color="#004C78", va="top"
+        fontsize=6.6, fontweight="bold", color="#004C78", va="top"
     )
 
     def draw_box(
@@ -395,21 +395,34 @@ def make_fig2_architecture(stats_v2: dict[str, Any], bs1: dict[str, Any]) -> Non
         ax.add_patch(box)
         ax.text(
             x + w / 2, y + h * title_y, title,
-            ha="center", va="center", fontsize=6.6, fontweight="bold",
+            ha="center", va="center", fontsize=6.45, fontweight="bold",
             color=title_color, linespacing=1.12, zorder=3
         )
         ax.text(
             x + w / 2, y + h * body_y, body,
-            ha="center", va="center", fontsize=5.9, color=C_DARK,
+            ha="center", va="center", fontsize=5.75, color=C_DARK,
             linespacing=1.22, zorder=3
         )
 
-    def draw_arrow(p1: Tuple[float, float], p2: Tuple[float, float], color: str = C_DARK, rad: float = 0.0) -> None:
+    def draw_arrow(p1: Tuple[float, float], p2: Tuple[float, float], color: str = C_DARK) -> None:
         arr = FancyArrowPatch(
             p1, p2,
-            arrowstyle="-|>,head_length=4.4,head_width=2.5",
-            color=color, linewidth=1.05,
-            connectionstyle=f"arc3,rad={rad}", zorder=4
+            arrowstyle="-|>,head_length=2.8,head_width=1.65",
+            color=color, linewidth=1.05, zorder=4
+        )
+        ax.add_patch(arr)
+
+    def draw_elbow_arrow(
+        p_start: Tuple[float, float], y_turn: float, x_end: float, color: str = C_DARK
+    ) -> None:
+        """Draw a crisp 90-degree orthogonal elbow arrow (vertical stem + horizontal arrow)."""
+        x0, y0 = p_start
+        arr = FancyArrowPatch(
+            (x0, y0), (x_end, y_turn),
+            arrowstyle="-|>,head_length=2.8,head_width=1.65",
+            color=color, linewidth=1.10,
+            connectionstyle="angle,angleA=90,angleB=0,rad=2.0",
+            zorder=4
         )
         ax.add_patch(arr)
 
@@ -420,59 +433,63 @@ def make_fig2_architecture(stats_v2: dict[str, Any], bs1: dict[str, Any]) -> Non
     n_imp_causal = c_b1["speaker_level"]["n_improved"]
 
     draw_box(
-        0.5, 15.5, 16.5, 17.0,
+        0.5, 15.8, 15.6, 15.8,
         "Raw Heliox",
         "83–120 msw\n0.93–1.30 MPa\n$\\alpha_{\\mathrm{gas}}$ ≈ 2.49–2.59\n16 kHz chamber",
-        fc="#FFF6EE", ec=C_VERM, title_color="#9C3F00", title_y=0.80, body_y=0.35
+        fc="#FFF6EE", ec=C_VERM, title_color="#9C3F00", title_y=0.80, body_y=0.34
     )
     draw_box(
-        19.5, 14.5, 19.8, 19.0,
+        20.2, 15.8, 20.6, 15.8,
         "Stage 1: Physical\nSTFT Unwarping",
         "Warp (α ≈ 1.90–2.00)\n• Live: OrigPhase (0)\n• Start: WarmGL-8\n• Coherent: RandGL-32",
-        fc="#FFFFFF", ec=C_DARK, lw=1.05, title_y=0.78, body_y=0.31
+        fc="#FFFFFF", ec=C_DARK, lw=1.05, title_y=0.77, body_y=0.30
     )
 
     draw_box(
-        47.2, 27.3, 34.4, 14.2,
+        52.8, 27.8, 35.0, 13.8,
         "Frozen-LLM Audio-Encoder TTA",
         "0.33% params (LoRA r = 8 + Proj.)\nSym. KL anchor + confidence CE\nCausal gate: ≥40 utts/diver or chamber",
         fc="#FFFFFF", ec=C_GREEN, title_color="#00664A", title_y=0.77, body_y=0.31
     )
     draw_box(
-        84.6, 27.3, 33.2, 14.2,
+        92.2, 27.8, 35.4, 13.8,
         "Live Single-Pass Transcript",
         f"Merged OrigPhase ({bs1_ms:.0f} ms, BS = 1)\nCPU 0.0013 + GPU {bs1_rtf:.4f} RTF\nCausal Ch-50/50: {msign(f'{dm4_causal:+.2f}')} pp ({n_imp_causal}/12)",
         fc="#D8F3E8", ec=C_GREEN, lw=1.1, title_color="#00523B", title_y=0.77, body_y=0.31
     )
 
     draw_box(
-        47.2, 3.2, 22.8, 15.6,
+        52.8, 3.0, 22.8, 15.2,
         "Decoupled Multi-View\nROVER (17 Views)",
         "Primary: TTA5 + ZS5 + FR7\nAlts: 4 diverse ZS views\n(zero extra ASR passes)",
         fc="#FFFFFF", ec=C_BLUE, title_color="#004C78", title_y=0.76, body_y=0.29
     )
     draw_box(
-        72.6, 3.2, 23.6, 15.6,
+        79.6, 3.0, 24.0, 15.2,
         "Local Opaque-ID GEC +\nFuzzy-Pinyin Gate",
         "Qwen4-35B-A3B (Q4_K_M)\nOpaque IDs (u01–u15)\nSpan pinyin + safety guard",
         fc="#FFFFFF", ec=C_BLUE, title_color="#004C78", title_y=0.76, body_y=0.29
     )
     draw_box(
-        98.8, 3.2, 19.0, 15.6,
+        107.6, 3.0, 20.0, 15.2,
         "Verified Post-Dive\nSafety Archive",
         "Open-vocab log\n7.97% / 10.37% paired\nAmortized RTF = 0.1742\n\u221235% neg. rewrites",
         fc="#D7EBF8", ec=C_BLUE, lw=1.1, title_color="#003E63", title_y=0.76, body_y=0.29
     )
 
-    draw_arrow((17.3, 24.0), (19.2, 24.0), C_DARK)
-    draw_arrow((39.6, 28.8), (46.8, 34.4), C_GREEN, rad=0.08)
-    draw_arrow((39.6, 19.2), (46.8, 11.0), C_BLUE, rad=-0.08)
-    draw_arrow((81.9, 34.4), (84.3, 34.4), C_GREEN)
-    draw_arrow((70.3, 11.0), (72.3, 11.0), C_BLUE)
-    draw_arrow((96.5, 11.0), (98.5, 11.0), C_BLUE)
+    # Spacious horizontal arrows with compact arrowheads
+    draw_arrow((16.5, 23.7), (19.8, 23.7), C_DARK)
+    draw_arrow((88.2, 34.7), (91.8, 34.7), C_GREEN)
+    draw_arrow((76.0, 10.6), (79.2, 10.6), C_BLUE)
+    draw_arrow((104.0, 10.6), (107.2, 10.6), C_BLUE)
 
-    ax.text(44.2, 37.8, "OrigPhase\nor WarmGL", fontsize=5.9, color="#00664A", ha="right", va="center", fontweight="bold")
-    ax.text(44.2, 10.2, "multi-\nview", fontsize=6.0, color="#004C78", ha="right", va="center", fontweight="bold")
+    # Orthogonal L-shaped elbow arrows from top and bottom of Stage 1
+    draw_elbow_arrow((30.5, 32.0), 35.5, 52.4, C_GREEN)
+    draw_elbow_arrow((30.5, 15.4), 10.6, 52.4, C_BLUE)
+
+    # Single-line labels positioned cleanly above the horizontal segments
+    ax.text(41.2, 36.7, "OrigPhase / WarmGL", fontsize=5.8, color="#00664A", ha="center", va="bottom", fontweight="bold")
+    ax.text(41.2, 11.7, "Multi-view", fontsize=5.9, color="#004C78", ha="center", va="bottom", fontweight="bold")
 
     save_fig(fig, "fig2_architecture")
 
@@ -817,13 +834,13 @@ def make_fig5_synth_vs_tta() -> None:
         ax2.text(xi + w2 / 2 + 0.02, vg + 0.18, f"{vg:.1f}", ha="center", va="bottom", fontsize=5.3)
 
     ax2.text(
-        1.55, 22.35,
+        1.55, 21.55,
         "Unanchored / Entropy TTA\nEntMin (+0.11) & CE (+0.60) drift",
         ha="center", va="top", fontsize=5.25, fontweight="bold", color="#A83200",
         bbox=dict(boxstyle="round,pad=0.22", fc="#FFF4EC", ec=C_VERM, lw=0.7)
     )
     ax2.text(
-        5.55, 22.35,
+        5.55, 21.55,
         "Detached Symmetric KL\nConsistent −1.89 to −2.32 pp",
         ha="center", va="top", fontsize=5.25, fontweight="bold", color="#00593F",
         bbox=dict(boxstyle="round,pad=0.22", fc="#E8F7F1", ec=C_GREEN, lw=0.7)
@@ -832,10 +849,10 @@ def make_fig5_synth_vs_tta() -> None:
     ax2.set_xticks(x2)
     ax2.set_xticklabels(ab_labels, fontsize=5.8)
     ax2.set_ylabel("Unseen 4-Group Macro CER (%)")
-    ax2.set_ylim(13.0, 23.2)
+    ax2.set_ylim(13.0, 24.6)
     ax2.set_title("(b) Causal Chamber-50/50 Baselines & Ablations")
     ax2.grid(True, axis="y")
-    ax2.legend(loc="lower right", frameon=True, framealpha=0.95, fontsize=5.7, ncol=2)
+    ax2.legend(loc="upper right", frameon=True, framealpha=0.95, fontsize=5.5, ncol=1, borderpad=0.35, labelspacing=0.25)
 
     save_fig(fig, "fig5_synth_vs_tta")
 
@@ -1114,25 +1131,13 @@ def make_fig8_pareto_and_gec_ablation(stats_v2: dict[str, Any], old_stats: dict[
                 ax2.text(xi, v + 0.35, f"{v:.1f}", ha="center", va="bottom",
                          fontsize=5.9, fontweight=("bold" if idx == n_s - 1 else "normal"))
 
-    nr = next(r for r in stats_v2["negative_rewrite_reduction"] if r["tag"] == "zerotrain27_clean_std")
-    neg_txt = (
-        f"Opaque-ID Pinyin Gate (2,584 utts):\n"
-        f"Neg. rewrites: {nr['raw_rate']*100:.2f}% → {nr['gated_rate']*100:.2f}%\n"
-        f"({nr['n_raw_worsened']} → {nr['n_gated_worsened']} utts, $p = 3.1 \\times 10^{{-11}}$)"
-    )
-    ax2.text(
-        0.50, 0.97, neg_txt,
-        transform=ax2.transAxes, ha="center", va="top", fontsize=5.9,
-        bbox=dict(boxstyle="round,pad=0.22", fc="#EEF9F4", ec=C_GREEN, lw=0.75)
-    )
-
     ax2.set_xticks(x2)
     ax2.set_xticklabels(g_xlabels, fontsize=6.4)
     ax2.set_ylabel("Group CER on Full 2,584 Utts (%)")
-    ax2.set_ylim(0, 31.2)
+    ax2.set_ylim(0, 30.8)
     ax2.set_title("(b) Opaque-ID GEC Factor Decomposition")
     ax2.grid(True, axis="y")
-    ax2.legend(loc="center", bbox_to_anchor=(0.56, 0.61), frameon=True, framealpha=0.95, fontsize=5.8)
+    ax2.legend(loc="upper center", bbox_to_anchor=(0.48, 0.98), frameon=True, framealpha=0.95, fontsize=5.7)
 
     save_fig(fig, "fig8_pareto_and_gec_ablation")
 
@@ -1223,7 +1228,7 @@ def make_fig7_causal_mode2_and_imca() -> None:
 
     xb = np.arange(len(stages_b))
     c_bars_b = [C_LGRAY, C_SKY, C_BLUE, "#3A88B5", C_GREEN, "#007A59"]
-    bars = ax2.bar(xb, acr_rec, width=0.56, color=c_bars_b, edgecolor=C_DARK, lw=0.68, label="G110 Acronym Recall (%, left)")
+    bars = ax2.bar(xb, acr_rec, width=0.56, color=c_bars_b, edgecolor=C_DARK, lw=0.68, label="Acronym Recall (%, left)")
     for xi, v in enumerate(acr_rec):
         fw = "bold" if xi >= 4 else "normal"
         col = "#00593F" if xi >= 4 else C_DARK
@@ -1232,7 +1237,7 @@ def make_fig7_causal_mode2_and_imca() -> None:
     ax2r = ax2.twinx()
     ax2r.spines["right"].set_visible(True)
     ax2r.spines["right"].set_color(C_VERM)
-    ax2r.plot(xb, g110_cer, "-o", color=C_VERM, lw=1.55, ms=4.2, label="G110 Checklist CER (%, right)", zorder=5)
+    ax2r.plot(xb, g110_cer, "-o", color=C_VERM, lw=1.55, ms=4.2, label="G110 CER (%, right)", zorder=5)
     for xi, v in enumerate(g110_cer):
         dy = 0.85 if xi not in (4, 5) else -1.55
         va = "bottom" if dy > 0 else "top"
@@ -1242,20 +1247,17 @@ def make_fig7_causal_mode2_and_imca() -> None:
                   color="#A83200", bbox=pill, zorder=6)
 
     ax2.text(
-        0.025, 0.975,
-        "IMCA D 024 Lexicon Audit (9 codes, 0 script):\n"
-        "• Acronym recall: 29.4% → 45.5% (98.6% prec.)\n"
-        "• Non-G110 FPs (G100/G120/G83): 0 / 2,090\n"
-        "• Diver H09 safe: 11.75% (vs. 36.3% closed-set)\n"
-        "• G110 polarity corruptions: 2 → 0",
-        transform=ax2.transAxes, ha="left", va="top", fontsize=5.2,
-        bbox=dict(boxstyle="round,pad=0.22", fc="#FFFDF7", ec=C_ORANGE, lw=0.75)
+        0.02, 0.975,
+        "IMCA (9 codes, 0 script): 98.6% prec.\n"
+        "Non-G110 FPs: 0/2,090 | Pol. err.: 2 → 0",
+        transform=ax2.transAxes, ha="left", va="top", fontsize=5.0,
+        bbox=dict(boxstyle="round,pad=0.22", fc="#FFFDF7", ec=C_ORANGE, lw=0.72)
     )
 
     ax2.set_xticks(xb)
     ax2.set_xticklabels(stages_b, fontsize=5.5)
     ax2.set_ylabel("G110 Diving Acronym Recall (%)", color="#00593F")
-    ax2.set_ylim(0, 86.0)
+    ax2.set_ylim(0, 88.0)
     ax2r.set_ylabel("G110 Checklist CER (%)", color=C_VERM)
     ax2r.tick_params(axis="y", colors=C_VERM)
     ax2r.set_ylim(4.0, 35.0)
@@ -1264,7 +1266,7 @@ def make_fig7_causal_mode2_and_imca() -> None:
 
     h1, l1 = ax2.get_legend_handles_labels()
     h2, l2 = ax2r.get_legend_handles_labels()
-    ax2.legend(h1 + h2, l1 + l2, loc="lower left", bbox_to_anchor=(0.01, 0.01), frameon=True, framealpha=0.92, fontsize=5.2)
+    ax2.legend(h1 + h2, l1 + l2, loc="upper right", frameon=True, framealpha=0.95, fontsize=5.0, borderpad=0.32, labelspacing=0.25)
 
     save_fig(fig, "fig7_causal_mode2_and_imca")
 
