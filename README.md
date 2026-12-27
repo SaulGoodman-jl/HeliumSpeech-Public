@@ -4,7 +4,7 @@ Official code and anonymized evaluation artifacts for:
 
 > **Narrowing the Normal-Air Gap in Deep Saturation Diving: Dual-Mode Zero-Target-Transcript Recovery for Heliox Speech Recognition**  
 > Long Ji¹, Jin Li¹, and Shibing Zhang²*  
-> ¹ College of Xubeihong Art, Shanghai Institute of Commerce & Foreign Languages, Shanghai 201399, China  
+> ¹ Shanghai Institute of Commerce & Foreign Languages, Shanghai 201399, China  
 > ² School of Information Science and Technology, Nantong University, Nantong 226019, China  
 > *Correspondence: `zhangshb@ntu.edu.cn`
 
